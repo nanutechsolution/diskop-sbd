@@ -36,4 +36,16 @@ class Cooperative extends Model
     {
         return $this->morphMany(MonitoringReport::class, 'reportable');
     }
+    public function sector(): BelongsTo
+    {
+        return $this->belongsTo(Sector::class);
+    }
+    public function legalType(): BelongsTo
+    {
+        return $this->belongsTo(LegalType::class);
+    }
+    public function village(): BelongsTo
+    {
+        return $this->belongsTo(Village::class);
+    }
 }
