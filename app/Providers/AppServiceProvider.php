@@ -2,25 +2,27 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\ServiceProvider;
+use Laravel\Pulse\Facades\Pulse;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Mengunci akses Pulse hanya untuk user dengan email admin dinas
+        Pulse::user(fn ($user) => [
+            'name' => $user->name,
+            'extra' => $user->email,
+            'avatar' => 'https://ui-avatars.com/api/?name=' . urlencode($user->name),
+        ]);
+
+        Gate::define('viewPulse', function (User $user) {
+            return $user->email === 'admin@sumbabaratdaya.go.id';
+        });
     }
 }
