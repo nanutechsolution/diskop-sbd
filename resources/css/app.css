@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+@plugin "@tailwindcss/forms";
+/* Mendaftarkan seluruh jalur file agar JIT Compiler memindai kelas utilitas */
+@source "../views/**/*.blade.php";
+@source "../../app/Livewire/**/*.php";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Registrasi variabel warna kustom birokrasi pemerintahan untuk Tailwind v4 */
+    --color-gov-blue: #1e3a8a;
+    --color-gov-blue-light: #2563eb;
+    --color-gov-gold: #d97706;
+}
+
+/* Kustomisasi utilitas global tambahan */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hotfix tambahan untuk form elemen agar sinkron dengan preflight Tailwind v4 */
+input[type="text"],
+select,
+textarea {
+    @apply border-slate-300 rounded-lg shadow-sm focus:ring-gov-blue focus:border-gov-blue w-full text-sm text-slate-800;
+}
